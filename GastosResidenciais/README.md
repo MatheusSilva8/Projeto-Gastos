@@ -3,23 +3,16 @@
 Sistema de controle de gastos residenciais com cadastro de pessoas, cadastro
 de transações (receitas/despesas) e consulta de totais.
 
-- **Backend:** .NET 8 (ASP.NET Core Web API) + Entity Framework Core + SQLite
+- **Backend:** .NET 10 (ASP.NET Core Web API) + Entity Framework Core + SQLite
 - **Frontend:** React + TypeScript (Vite)
 
 ## Pré-requisitos
 
 Instale na sua máquina antes de começar:
 
-1. **.NET SDK 8.0** — https://dotnet.microsoft.com/download
+1. **.NET SDK 10.0** — https://dotnet.microsoft.com/download
 2. **Node.js 18+** (inclui o npm) — https://nodejs.org
 
-Para conferir se já tem tudo instalado, rode no terminal:
-
-```
-dotnet --version
-node --version
-npm --version
-```
 
 ## Passo a passo
 
@@ -115,23 +108,10 @@ GastosResidenciais/
         └── types/                 Tipos TypeScript compartilhados
 ```
 
-Todo o código tem comentários explicando a lógica de cada parte,
-especialmente as regras de negócio:
+Regras de negócio:
 - deleção em cascata de transações ao apagar uma pessoa
   (`Data/AppDbContext.cs`, configuração `OnDelete(DeleteBehavior.Cascade)`);
 - restrição de menores de idade a apenas despesas
   (`Controllers/TransacoesController.cs`, método `Criar`);
 - cálculo dos totais por pessoa e geral
   (`Controllers/TotaisController.cs`).
-
-## Solução de problemas comuns
-
-- **"Não foi possível conectar à API"** no site: confirme que o terminal
-  do backend ainda está rodando e que a URL é `http://localhost:5199`.
-  Se você mudar a porta do backend, atualize também
-  `frontend/src/api/client.ts`.
-- **Erro de CORS** no navegador: confirme que o frontend está rodando na
-  porta `5173` (padrão do Vite). Outras portas precisam ser adicionadas
-  em `Program.cs`, na configuração de CORS.
-- **`dotnet: command not found`**: o .NET SDK não está instalado ou não
-  está no PATH — reinstale a partir do link de pré-requisitos.
